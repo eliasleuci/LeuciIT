@@ -37,28 +37,30 @@ const ProblemSolution = () => {
                     {comparisons.map((item, index) => (
                         <motion.div
                             key={index}
-                            className="comparison-card"
+                            className="ethereal-shell"
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.15 }}
                         >
-                            <div className="comp-state">
-                                <span className="comp-tag before">
-                                    <XCircle size={14} /> El Problema Frecuente
-                                </span>
-                                <h3>{item.beforeTitle}</h3>
-                                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{item.beforeDesc}</p>
-                            </div>
+                            <div className="ethereal-core comparison-card" style={{ padding: '36px 28px', border: 'none', background: 'transparent' }}>
+                                <div className="comp-state">
+                                    <span className="comp-tag before">
+                                        <XCircle size={14} /> El Problema Frecuente
+                                    </span>
+                                    <h3>{item.beforeTitle}</h3>
+                                    <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>{item.beforeDesc}</p>
+                                </div>
 
-                            <div className="comp-divider"></div>
+                                <div className="comp-divider"></div>
 
-                            <div className="comp-state">
-                                <span className="comp-tag after">
-                                    <CheckCircle2 size={14} /> La Solución a Medida
-                                </span>
-                                <h3 className="text-accent">{item.afterTitle}</h3>
-                                <p style={{ color: 'var(--text-main)', fontSize: '0.9rem' }}>{item.afterDesc}</p>
+                                <div className="comp-state">
+                                    <span className="comp-tag after">
+                                        <CheckCircle2 size={14} /> La Solución a Medida
+                                    </span>
+                                    <h3 style={{ color: 'var(--text-main)' }}>{item.afterTitle}</h3>
+                                    <p style={{ color: 'var(--text-dim)', fontSize: '0.95rem' }}>{item.afterDesc}</p>
+                                </div>
                             </div>
                         </motion.div>
                     ))}

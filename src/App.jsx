@@ -1,8 +1,6 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import LogoBar from './components/LogoBar';
-import ProblemSolution from './components/ProblemSolution';
 import Services from './components/Services';
 import Showcase from './components/Showcase';
 import HowWeWork from './components/HowWeWork';
@@ -20,10 +18,8 @@ function App() {
       <Navbar />
       <main>
         <Hero />
-        <LogoBar />
-        <ProblemSolution />
-        <Services />
         <Showcase />
+        <Services />
         <HowWeWork />
         <WhyChooseUs />
         <Testimonials />

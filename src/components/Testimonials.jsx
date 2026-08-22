@@ -7,19 +7,16 @@ const Testimonials = () => {
         {
             quote: "Elias nos resolvió en pocas semanas lo que veníamos arrastrando en planillas de Excel durante años. Hoy tenemos un sistema propio centralizado y confiable.",
             author: "Martín R.",
-            role: "Director de Operaciones",
             initials: "MR"
         },
         {
             quote: "Trabajar de forma directa sin intermediarios fue la diferencia. Entendió exactamente lo que necesitaba el negocio y el producto estuvo listo en tiempo récord.",
             author: "Carolina S.",
-            role: "Fundadora & CEO",
             initials: "CS"
         },
         {
             quote: "Excelente nivel técnico y compromiso. El panel de gestión que desarrolló simplificó la administración diaria de nuestra empresa enormemente.",
             author: "Gustavo M.",
-            role: "Gerente de Tecnología",
             initials: "GM"
         }
     ];
@@ -55,8 +52,7 @@ const Testimonials = () => {
                             <div className="author-info">
                                 <div className="author-avatar">{item.initials}</div>
                                 <div>
-                                    <div className="author-name">{item.author}</div>
-                                    <div className="author-role">{item.role}</div>
+                                    <div className="author-name" style={{ marginBottom: 0 }}>{item.author}</div>
                                 </div>
                             </div>
                         </motion.div>
