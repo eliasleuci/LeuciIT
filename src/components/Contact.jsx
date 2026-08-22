@@ -75,7 +75,7 @@ ${formData.message}`;
                         className="contact-card-form"
                         initial={{ opacity: 0, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, margin: "-50px" }}
                     >
                         <form className="contact-form" onSubmit={handleSubmit}>
                             <div className="form-group">
