@@ -41,7 +41,7 @@ const ProblemSolution = () => {
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-50px" }}
-                            transition={{ delay: index * 0.15 }}
+                            transition={{ duration: 0.5, ease: "easeOut" }}
                         >
                             <div className="ethereal-core comparison-card" style={{ padding: '36px 28px', border: 'none', background: 'transparent' }}>
                                 <div className="comp-state">

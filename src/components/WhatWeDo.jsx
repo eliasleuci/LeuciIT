@@ -38,7 +38,7 @@ const WhatWeDo = () => {
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-50px" }}
-                            transition={{ delay: index * 0.2 }}
+                            transition={{ duration: 0.5, ease: "easeOut" }}
                         >
                             <div className="feature-icon-wrapper">
                                 {feature.icon}

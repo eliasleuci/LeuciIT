@@ -43,7 +43,7 @@ const WhyChooseUs = () => {
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-50px" }}
-                            transition={{ delay: index * 0.1 }}
+                            transition={{ duration: 0.5, ease: "easeOut" }}
                         >
                             <div className="why-icon">{reason.icon}</div>
                             <div className="why-info">

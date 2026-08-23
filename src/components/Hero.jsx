@@ -11,8 +11,8 @@ const Hero = () => {
                     {/* Left: Massive Typography (Editorial Split) */}
                     <motion.div
                         className="hero-editorial-text"
-                        initial={{ opacity: 0, y: 100, filter: 'blur(12px)' }}
-                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                        initial={{ opacity: 0, y: 100 }}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1.2, ease: [0.32, 0.72, 0, 1] }}
                     >
                         <div className="eyebrow-tag">
@@ -42,8 +42,8 @@ const Hero = () => {
                     {/* Right: Z-Axis Cascade Interactive Cards */}
                     <motion.div
                         className="hero-editorial-visuals"
-                        initial={{ opacity: 0, x: 40, filter: 'blur(10px)' }}
-                        animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                        initial={{ opacity: 0, x: 40 }}
+                        animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 1.4, ease: [0.32, 0.72, 0, 1], delay: 0.3 }}
                     >
                         <div className="z-axis-cascade">

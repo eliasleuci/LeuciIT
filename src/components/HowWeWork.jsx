@@ -48,7 +48,7 @@ const HowWeWork = () => {
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-50px" }}
-                            transition={{ delay: index * 0.1 }}
+                            transition={{ duration: 0.5, ease: "easeOut" }}
                         >
                             <div className="step-num">{step.num}</div>
                             <h3>{step.title}</h3>
