@@ -1,4 +1,5 @@
 import React from 'react';
+import ConstellationGrid from './components/ConstellationGrid';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Services from './components/Services';
@@ -15,6 +16,7 @@ import FloatingWhatsApp from './components/FloatingWhatsApp';
 function App() {
   return (
     <div className="app-container">
+      <ConstellationGrid />
       <Navbar />
       <main>
         <Hero />
