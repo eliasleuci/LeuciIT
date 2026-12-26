@@ -39,7 +39,7 @@ ${formData.message}`;
                 <div className="contact-wrapper">
                     <div className="contact-info">
                         <div className="badge">Contacto Directo</div>
-                        <h2>¿Tenés un proceso que necesita <span className="text-accent">su propio sistema</span>?</h2>
+                        <h2>¿Tenés un proceso que necesita <span className="text-accent">su propio sistema?</span></h2>
                         <p>
                             Agendemos una llamada de diagnóstico de 30 minutos sin costo para evaluar tus requerimientos y diseñar una propuesta a medida.
                         </p>

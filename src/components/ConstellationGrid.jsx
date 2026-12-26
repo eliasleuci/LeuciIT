@@ -1,18 +1,19 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+
+/*
+ * Blueprint backdrop: a navy gradient under a triangle lattice. The lattice
+ * nodes are springs: they shy away from the cursor and settle back, and the
+ * lines and a few shaded triangles follow them, so the grid bends around it.
+ */
+
+const SIDE = 120; // triangle side, px
+const ROW = SIDE * Math.sin(Math.PI / 3);
+const LINE = '120, 162, 222';
+const NODE = '164, 203, 255';
+const ACCENT = '164, 203, 255';
 
 const ConstellationGrid = () => {
     const canvasRef = useRef(null);
-    const [isDarkMode, setIsDarkMode] = useState(
-        () => typeof window === 'undefined' || window.matchMedia('(prefers-color-scheme: dark)').matches
-    );
-
-    // Sync theme preference
-    useEffect(() => {
-        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        const handler = (e) => setIsDarkMode(e.matches);
-        mediaQuery.addEventListener('change', handler);
-        return () => mediaQuery.removeEventListener('change', handler);
-    }, []);
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -24,6 +25,7 @@ const ConstellationGrid = () => {
         let animationFrameId;
         let width = 0;
         let height = 0;
+        let background = '#04152e';
 
         // Mouse velocity & inertial tracking
         const mouse = {
@@ -37,17 +39,18 @@ const ConstellationGrid = () => {
         };
 
         let nodes = [];
+        let edges = [];
+        let shaded = [];
 
-        const initNodes = () => {
+        const initLattice = () => {
             nodes = [];
-            const spacing = 55; // Tighter grid density for richer visual connections
-            const cols = Math.ceil(width / spacing) + 1;
-            const rows = Math.ceil(height / spacing) + 1;
+            const cols = Math.ceil(width / SIDE) + 3;
+            const rows = Math.ceil(height / ROW) + 2;
 
-            for (let i = 0; i < cols; i++) {
-                for (let j = 0; j < rows; j++) {
-                    const x = i * spacing;
-                    const y = j * spacing;
+            for (let j = 0; j < rows; j++) {
+                for (let i = 0; i < cols; i++) {
+                    const x = (i - 1) * SIDE + (j % 2 ? SIDE / 2 : 0);
+                    const y = j * ROW;
                     nodes.push({
                         x,
                         y,
@@ -55,10 +58,35 @@ const ConstellationGrid = () => {
                         vy: 0,
                         baseX: x,
                         baseY: y,
-                        radius: Math.random() * 1.2 + 1.2,
+                        radius: Math.random() * 0.6 + 1,
                         label: `${(i * 7).toString(16).toUpperCase()}:${(j * 11).toString(16).toUpperCase()}`,
                         pulse: Math.random() * Math.PI * 2,
                     });
+                }
+            }
+
+            // Lattice neighbours never change, so the edges and triangles are
+            // found once from the rest positions.
+            const near = (a, b) => Math.hypot(a.baseX - b.baseX, a.baseY - b.baseY) < SIDE * 1.05;
+            const adjacent = nodes.map(() => new Set());
+            edges = [];
+            for (let a = 0; a < nodes.length; a++) {
+                for (let b = a + 1; b < nodes.length; b++) {
+                    if (near(nodes[a], nodes[b])) {
+                        edges.push([a, b]);
+                        adjacent[a].add(b);
+                        adjacent[b].add(a);
+                    }
+                }
+            }
+
+            // A quarter of the triangles get a faint shade, like a blueprint's hatching.
+            shaded = [];
+            for (const [a, b] of edges) {
+                for (const c of adjacent[a]) {
+                    if (c > b && adjacent[b].has(c) && Math.random() < 0.25) {
+                        shaded.push({ tri: [a, b, c], alpha: 0.018 + Math.random() * 0.04 });
+                    }
                 }
             }
         };
@@ -72,7 +100,15 @@ const ConstellationGrid = () => {
             canvas.style.width = `${width}px`;
             canvas.style.height = `${height}px`;
             ctx.scale(dpr, dpr);
-            initNodes();
+
+            // Light comes in from the left, as in a lit blueprint table.
+            const gradient = ctx.createLinearGradient(0, 0, width, height * 0.18);
+            gradient.addColorStop(0, '#11386b');
+            gradient.addColorStop(0.45, '#0b2a52');
+            gradient.addColorStop(1, '#04152e');
+            background = gradient;
+
+            initLattice();
         };
 
         const handleMouseMove = (e) => {
@@ -105,12 +141,7 @@ const ConstellationGrid = () => {
 
             const speed = Math.sqrt(mouse.vx * mouse.vx + mouse.vy * mouse.vy);
 
-            // Color paletting for dark/light seamlessness
-            const bgColor = isDarkMode ? '#030407' : '#f8fafc';
-            const nodeColor = isDarkMode ? '255, 255, 255' : '15, 23, 42';
-            const accentColor = isDarkMode ? '56, 189, 248' : '2, 132, 199'; // Sky Cyan Accent
-
-            ctx.fillStyle = bgColor;
+            ctx.fillStyle = background;
             ctx.fillRect(0, 0, width, height);
 
             // Node Physics Engine (Hooke's Law Spring-Mass-Damping system)
@@ -138,11 +169,8 @@ const ConstellationGrid = () => {
                 }
 
                 // Calculate restoring force back to home anchor point (baseX, baseY)
-                const homeDx = n.baseX - n.x;
-                const homeDy = n.baseY - n.y;
-
-                n.vx += homeDx * SPRING_K * dt;
-                n.vy += homeDy * SPRING_K * dt;
+                n.vx += (n.baseX - n.x) * SPRING_K * dt;
+                n.vy += (n.baseY - n.y) * SPRING_K * dt;
 
                 // Apply Damping
                 n.vx *= DAMPING;
@@ -153,31 +181,33 @@ const ConstellationGrid = () => {
                 n.y += n.vy * dt * 60;
             }
 
-            // Draw Connections (Optimized Distance Culling)
-            const MAX_CONN_DIST = 75;
-            const MAX_CONN_DIST_SQ = MAX_CONN_DIST * MAX_CONN_DIST;
+            // Shaded triangles
+            for (const { tri, alpha } of shaded) {
+                const [a, b, c] = tri;
+                ctx.fillStyle = `rgba(${LINE}, ${alpha})`;
+                ctx.beginPath();
+                ctx.moveTo(nodes[a].x, nodes[a].y);
+                ctx.lineTo(nodes[b].x, nodes[b].y);
+                ctx.lineTo(nodes[c].x, nodes[c].y);
+                ctx.closePath();
+                ctx.fill();
+            }
 
-            for (let i = 0; i < nodes.length; i++) {
-                const n = nodes[i];
-
-                for (let j = i + 1; j < nodes.length; j++) {
-                    const n2 = nodes[j];
-                    const ndx = n.x - n2.x;
-                    const ndy = n.y - n2.y;
-                    const distSq = ndx * ndx + ndy * ndy;
-
-                    if (distSq < MAX_CONN_DIST_SQ) {
-                        const nDist = Math.sqrt(distSq);
-                        const alpha = (1 - nDist / MAX_CONN_DIST) * (isDarkMode ? 0.18 : 0.08);
-
-                        ctx.strokeStyle = `rgba(${nodeColor}, ${alpha})`;
-                        ctx.lineWidth = 0.7;
-                        ctx.beginPath();
-                        ctx.moveTo(n.x, n.y);
-                        ctx.lineTo(n2.x, n2.y);
-                        ctx.stroke();
-                    }
-                }
+            // Lattice lines, brighter where the cursor bends them
+            ctx.lineWidth = 0.8;
+            for (const [a, b] of edges) {
+                const n = nodes[a];
+                const n2 = nodes[b];
+                const mx = (n.x + n2.x) / 2 - mouse.x;
+                const my = (n.y + n2.y) / 2 - mouse.y;
+                const near = Math.max(0, 1 - Math.sqrt(mx * mx + my * my) / mouse.radius);
+                ctx.strokeStyle = near > 0
+                    ? `rgba(${ACCENT}, ${0.13 + near * 0.3})`
+                    : `rgba(${LINE}, 0.13)`;
+                ctx.beginPath();
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(n2.x, n2.y);
+                ctx.stroke();
             }
 
             // Render Node Points & Interactive Highlights
@@ -189,11 +219,11 @@ const ConstellationGrid = () => {
                 const isNear = dist < mouse.radius;
 
                 // Node base opacity pulse
-                const baseAlpha = isNear ? 0.95 : 0.25 + Math.sin(n.pulse) * 0.1;
+                const baseAlpha = isNear ? 0.95 : 0.22 + Math.sin(n.pulse) * 0.08;
 
                 ctx.fillStyle = isNear
-                    ? `rgba(${accentColor}, ${baseAlpha})`
-                    : `rgba(${nodeColor}, ${baseAlpha})`;
+                    ? `rgba(${ACCENT}, ${baseAlpha})`
+                    : `rgba(${NODE}, ${baseAlpha})`;
 
                 const currentRadius = isNear
                     ? n.radius * 2.2
@@ -208,15 +238,16 @@ const ConstellationGrid = () => {
                     const pulseRing = ((n.pulse * 20) % 30) + 4;
                     const ringAlpha = (1 - pulseRing / 34) * 0.4;
 
-                    ctx.strokeStyle = `rgba(${accentColor}, ${ringAlpha})`;
+                    ctx.strokeStyle = `rgba(${ACCENT}, ${ringAlpha})`;
                     ctx.lineWidth = 1;
                     ctx.beginPath();
                     ctx.arc(n.x, n.y, pulseRing, 0, Math.PI * 2);
                     ctx.stroke();
+                    ctx.lineWidth = 0.8;
 
                     // Hex Coordinate Readout
                     ctx.font = '8px ui-monospace, SFMono-Regular, Consolas, monospace';
-                    ctx.fillStyle = `rgba(${accentColor}, 0.85)`;
+                    ctx.fillStyle = `rgba(${ACCENT}, 0.85)`;
                     ctx.fillText(n.label, n.x + 10, n.y - 10);
                 }
             }
@@ -232,9 +263,9 @@ const ConstellationGrid = () => {
             window.removeEventListener('mousemove', handleMouseMove);
             window.removeEventListener('mouseleave', handleMouseLeave);
         };
-    }, [isDarkMode]);
+    }, []);
 
-    return <canvas ref={canvasRef} className="constellation-grid-canvas" />;
+    return <canvas ref={canvasRef} className="constellation-grid-canvas" aria-hidden="true" />;
 };
 
 export default ConstellationGrid;

@@ -43,7 +43,7 @@ const Testimonials = () => {
                             <div>
                                 <div style={{ display: 'flex', gap: 4, marginBottom: 16 }}>
                                     {[...Array(5)].map((_, i) => (
-                                        <Star key={i} size={16} fill="#7b5eff" color="#7b5eff" />
+                                        <Star key={i} size={16} fill="#a4cbff" color="#a4cbff" />
                                     ))}
                                 </div>
                                 <p className="quote-text">"{item.quote}"</p>

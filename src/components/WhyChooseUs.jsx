@@ -31,7 +31,7 @@ const WhyChooseUs = () => {
             <div className="container">
                 <div className="section-header">
                     <div className="badge">Diferenciadores Clave</div>
-                    <h2>¿Por qué elegir <span className="text-accent">Leuci IT</span>?</h2>
+                    <h2>¿Por qué elegir <span className="text-accent">Leuci IT?</span></h2>
                     <p>No somos una agencia genérica ni revendedores. Somos tu aliado técnico de confianza.</p>
                 </div>
 

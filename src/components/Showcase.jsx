@@ -1,10 +1,17 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShoppingBag, Calendar, Eye, ShoppingCart, Sparkles, CheckCircle2, Utensils } from 'lucide-react';
+import { ShoppingBag, Calendar, Eye, ShoppingCart, Sparkles, CheckCircle2, Utensils, SprayCan } from 'lucide-react';
 
 const Showcase = () => {
     const [activeTab, setActiveTab] = useState('ecommerce');
     const [selectedImage, setSelectedImage] = useState(null);
+
+    // Other parts of the page (the announcement bar) can open a tab directly.
+    useEffect(() => {
+        const open = (e) => setActiveTab(e.detail);
+        window.addEventListener('showcase:tab', open);
+        return () => window.removeEventListener('showcase:tab', open);
+    }, []);
 
     const showcaseData = {
         ecommerce: {
@@ -23,6 +30,35 @@ const Showcase = () => {
                     src: "/projects/fit12-store.png",
                     title: "Tienda Online — Buscador Inteligente IA & Carrito Flotante",
                     badge: "E-Commerce & IA"
+                }
+            ]
+        },
+        perfumeria: {
+            category: "E-Commerce Premium",
+            title: "Perfumería Online con Visor 360°",
+            subtitle: "Tienda online de perfumes árabes originales para Gringo Perfumería.",
+            description: "E-commerce con identidad de marca premium: banner principal con frascos que el cliente gira en 360°, carrusel de casas de perfumería (Lattafa, Armaf, Al Haramain y más) y un catálogo de más de 80 fragancias con buscador, filtros y una ficha detallada de cada perfume.",
+            highlights: [
+                "Visor 360° interactivo: el cliente toca un frasco y lo gira",
+                "Catálogo con filtros por marca, género y familia olfativa",
+                "Ficha de producto con acordes principales y notas de salida, corazón y fondo",
+                "Buscador, favoritos y carrito con envío en 24 h hábiles"
+            ],
+            images: [
+                {
+                    src: "/projects/gringo-perfumeria.png",
+                    title: "Gringo Perfumería — Catálogo de Perfumes Árabes & Visor 360°",
+                    badge: "E-Commerce Premium"
+                },
+                {
+                    src: "/projects/gringo-catalogo.png",
+                    title: "Catálogo con Filtros por Marca, Género & Familia Olfativa",
+                    badge: "Catálogo"
+                },
+                {
+                    src: "/projects/gringo-producto.png",
+                    title: "Ficha de Producto con Acordes & Notas Olfativas",
+                    badge: "Ficha de Producto"
                 }
             ]
         },
@@ -127,6 +163,14 @@ const Showcase = () => {
                     >
                         <ShoppingCart size={18} />
                         <span>Tienda E-Commerce & IA</span>
+                    </button>
+
+                    <button
+                        className={`showcase-tab-btn ${activeTab === 'perfumeria' ? 'active' : ''}`}
+                        onClick={() => setActiveTab('perfumeria')}
+                    >
+                        <SprayCan size={18} />
+                        <span>Perfumería Online</span>
                     </button>
 
                     <button
