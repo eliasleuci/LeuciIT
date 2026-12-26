@@ -2,6 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingBag, Calendar, Eye, ShoppingCart, Sparkles, CheckCircle2, Utensils, SprayCan } from 'lucide-react';
 
+// Screenshots live in public/projects. Resolve them against the app's base
+// URL: the site is served from /LeuciIT/ on GitHub Pages, not the domain root.
+const shot = (file) => `${import.meta.env.BASE_URL}projects/${file}`;
+
 const Showcase = () => {
     const [activeTab, setActiveTab] = useState('ecommerce');
     const [selectedImage, setSelectedImage] = useState(null);
@@ -27,7 +31,7 @@ const Showcase = () => {
             ],
             images: [
                 {
-                    src: "/projects/fit12-store.png",
+                    src: shot("fit12-store.png"),
                     title: "Tienda Online — Buscador Inteligente IA & Carrito Flotante",
                     badge: "E-Commerce & IA"
                 }
@@ -46,17 +50,17 @@ const Showcase = () => {
             ],
             images: [
                 {
-                    src: "/projects/gringo-perfumeria.png",
+                    src: shot("gringo-perfumeria.png"),
                     title: "Gringo Perfumería — Catálogo de Perfumes Árabes & Visor 360°",
                     badge: "E-Commerce Premium"
                 },
                 {
-                    src: "/projects/gringo-catalogo.png",
+                    src: shot("gringo-catalogo.png"),
                     title: "Catálogo con Filtros por Marca, Género & Familia Olfativa",
                     badge: "Catálogo"
                 },
                 {
-                    src: "/projects/gringo-producto.png",
+                    src: shot("gringo-producto.png"),
                     title: "Ficha de Producto con Acordes & Notas Olfativas",
                     badge: "Ficha de Producto"
                 }
@@ -75,12 +79,12 @@ const Showcase = () => {
             ],
             images: [
                 {
-                    src: "/projects/orderix-pos.jpg",
+                    src: shot("orderix-pos.jpg"),
                     title: "Toma de Pedidos & Punto de Venta Gastronómico",
                     badge: "POS Gastronómico"
                 },
                 {
-                    src: "/projects/orderix-kitchen.png",
+                    src: shot("orderix-kitchen.png"),
                     title: "Pantalla de Cocina (KDS) & Producción en Tiempo Real",
                     badge: "KDS & Cocina"
                 }
@@ -99,17 +103,17 @@ const Showcase = () => {
             ],
             images: [
                 {
-                    src: "/projects/miky-pos.png",
+                    src: shot("miky-pos.png"),
                     title: "Mostrador de Ventas & Facturación Instantánea",
                     badge: "POS & Facturador"
                 },
                 {
-                    src: "/projects/miky-dashboard.png",
+                    src: shot("miky-dashboard.png"),
                     title: "Dashboard de Control & Métricas de Venta",
                     badge: "Panel de Control"
                 },
                 {
-                    src: "/projects/fit12-dashboard.png",
+                    src: shot("fit12-dashboard.png"),
                     title: "Panel de Gestión Personalizado",
                     badge: "Custom Branding"
                 }
@@ -128,12 +132,12 @@ const Showcase = () => {
             ],
             images: [
                 {
-                    src: "/projects/beauty-hero.jpg",
+                    src: shot("beauty-hero.jpg"),
                     title: "Experiencia Digital & Presentación de Servicios",
                     badge: "Landing Luxury"
                 },
                 {
-                    src: "/projects/beauty-booking.png",
+                    src: shot("beauty-booking.png"),
                     title: "Selector de Tratamientos & Reserva de Turnos Online",
                     badge: "Reserva de Turnos"
                 }
